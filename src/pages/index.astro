@@ -7,7 +7,7 @@ const v = helpers(d, base);
 const books = Object.entries(d.books).sort((a, b) => a[1].t.localeCompare(b[1].t));
 const total = d.items.length.toLocaleString('en-US');
 ---
-<Base title="RUSH Index" asOf={d.asOf} rules={d.rules} description={`Search ${total} items for Cyberpunk RUSH. See the price, whether it's allowed, and go straight to its rules.`}>
+<Base title="RUSH Index" asOf={d.asOf} rules={d.rules}>
   <form class="filters" id="filters" aria-label="Filters">
     <label class="only-narrow"><span class="vh">Category</span>
       <select id="f-cat"><option value="">All categories</option>{d.groups.map((g) => <option value={g.id}>{g.label}</option>)}</select></label>

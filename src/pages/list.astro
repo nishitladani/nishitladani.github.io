@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import d from '../data/index.json';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Base title="My list · RUSH Index" description="Add up what you want to buy and see if you can afford it." asOf={d.asOf} rules={d.rules}>
+<Base title="My list · RUSH Index" asOf={d.asOf} rules={d.rules}>
   <main id="main" class="page wide" tabindex="-1">
     <h1 class="title" id="title" tabindex="-1">My list</h1>
     <p class="lead" id="lead">Saved in this browser only. Change a price if you got a deal.</p>

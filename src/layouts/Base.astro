@@ -15,10 +15,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
-  <meta name="description" content={description}>
-  <meta property="og:site_name" content="RUSH Index">
+  {/* Only item pages describe themselves (price, category, book). Other links preview as just their name. */}
+  {description && <meta name="description" content={description}>}
+  {title !== 'RUSH Index' && <meta property="og:site_name" content="RUSH Index">}
   <meta property="og:title" content={title.replace(' · RUSH Index', '')}>
-  <meta property="og:description" content={description}>
+  {description && <meta property="og:description" content={description}>}
   <meta property="og:url" content={url}>
   <meta property="og:type" content="website">
   <meta name="theme-color" content={color}>

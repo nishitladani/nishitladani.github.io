@@ -79,6 +79,11 @@ test('items from published adventures say what the server rules say', () => {
   assert.equal(get('Militech Growler').st, 'unlisted'); assert.match(get('Militech Growler').note, /published adventure/);
   assert.equal(get('Breacher').st, 'ok'); assert.match(get('Sawtooth').note, /don't mention this source/);
 });
+test('the Interface RED 5 street drugs have their own group', () => {
+  const c = 'drugs/street-drugs', drugs = d.items.filter((i) => i.in.includes(c));
+  assert.equal(drugs.filter((i) => i.k[c] === 'offensive-street-drugs').length, 8);
+  for (const i of drugs) assert.equal(i.k[c] === 'offensive-street-drugs', i.src.some((s) => s.c === 'IR5'), i.n);
+});
 test('only items with a restriction show a status box', () => {
   const v = helpers(d, '/');
   for (const i of d.items) { const h = v.detail(i, info[i.id], {}); assert.equal(h.includes('class="ruling'), i.st !== 'ok', i.n); assert.ok(!/Allowed on RUSH/.test(h + v.summary(i)), i.n); }

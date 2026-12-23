@@ -83,6 +83,10 @@
     { "label": "Fun and home", "names": ["Braindance Viewer", "Branded Jumpsuit", "Chicken Coop", "HI Drink Master 3000", "HI Drink Master 5000", "Jeeves Executive Garment Bag", "ModBall Construction Kit", "Mr. Biscuit Multifood Processor", "Nymph Perfume", "PETMAX Calming Pheromone Spray", "Playing Cards", "Quadra Micro RC", "RUSH REVOLUTION® Headset", "Shower in a Can", "Video Game Platform", "Virtuality Goggles"] },
     { "label": "Other gear", "other": true }
   ],
+  "drugs/street-drugs": [
+    { "label": "Standard street drugs", "other": true, "names": ["9-Volt", "Berserker", "Black Lace", "Bliss", "Blue Glass", "Boost", "Emerald City", "Immunoblockers", "InSense", "Piranha Smash", "Prime Time", "Shellshock", "Sixgun", "Smash", "Synthcoke", "Timewarp", "FocusGold™ Cigarettes"] },
+    { "label": "Offensive street drugs", "names": ["Anti-Cerebral", "Deliriant", "Mindfire", "Mortalis", "Red Lace", "Rime", "Terrifier", "White Lace"] }
+  ],
   "fashion/fashion-styles": [
     { "label": "Asia Pop", "starts": ["Asia Pop"] }, { "label": "Bag Lady Chic", "starts": ["Bag Lady Chic"] }, { "label": "Bohemian", "starts": ["Bohemian"] }, { "label": "Businesswear", "starts": ["Businesswear"] }, { "label": "Gang Colors", "starts": ["Gang Colors"] },
     { "label": "Generic Chic", "starts": ["Generic Chic"] }, { "label": "High Fashion", "starts": ["High Fashion"] }, { "label": "Leisurewear", "starts": ["Leisurewear"] }, { "label": "Nomad Leathers", "starts": ["Nomad Leathers"] }, { "label": "Urban Flash", "starts": ["Urban Flash"] },

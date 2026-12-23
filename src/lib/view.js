@@ -39,7 +39,8 @@ export function helpers(d, base) {
   function detail(i, info, tags) {
     const upgrade = i.in[0].startsWith('upgrades/');
     const where = i.in.map((p) => { const { g, s } = place.get(p); return `<a href="${catUrl(p)}" data-cat="${p}">${esc(g.label)}: ${esc(s.label)}</a>${kind(i, p) ? ` / <a href="${catUrl(`${p}/${kind(i, p).id}`)}" data-cat="${p}/${kind(i, p).id}">${esc(kind(i, p).label)}</a>` : ''}`; }).join('<br>');
-    const own = i.t ? (info ? `<div class="text">${facts(info.f)}${info.h}</div><p class="from">From <a href="${esc(sourceUrl(i.src.find((s) => s.c === info.c)))}" target="_blank" rel="noopener">${esc(d.books[info.c].t)}</a>${d.books[info.c].by ? `, by ${esc(d.books[info.c].by)}` : ''}.</p>` : '<p class="aside">Loading the rules…</p>') : '';
+    const hb = i.t && (i.src.find((s) => s.c === info?.c) ?? i.src.find((s) => isHomebrew(s.c)));
+    const own = i.t ? (info ? `<div class="text">${facts(info.f)}${info.h}</div><p class="from">From ${hb.sec ? `“${esc(hb.sec)}” in ` : ''}<a href="${esc(sourceUrl(hb))}" target="_blank" rel="noopener">${esc(d.books[info.c].t)}</a>${d.books[info.c].by ? `, by ${esc(d.books[info.c].by)}` : ''}.</p>` : '<p class="aside">Loading the rules…</p>') : '';
     const elsewhere = i.t ? i.src.filter((s) => (info ? s.c !== info.c : !isHomebrew(s.c))) : i.src;
     const src = elsewhere.map((s) => {
       const u = sourceUrl(s), body = `<strong>${esc(d.books[s.c].t)}</strong><span>${sourceHint(s)}</span>`;
@@ -50,7 +51,7 @@ export function helpers(d, base) {
 <p class="price"><b>${price(i)}</b>${i.tier ? `<span>${esc(i.tier)}</span>` : ''}${upgrade ? '<span>in materials</span>' : ''}</p>
 <div class="ruling ${i.st}"><strong>${status(i)[0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.players) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>
 ${tagList(i, tags)}
-<div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button></div>
+<div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button>${hb ? `<a href="${esc(sourceUrl(hb))}" target="_blank" rel="noopener">Open in Google Doc <i aria-hidden="true">↗</i></a>` : ''}</div>
 ${own}
 ${src ? `<h2>${own ? 'Also in' : 'Read the rules'}</h2><ul class="sources">${src}</ul>` : ''}
 ${i.fits && !(!i.on && info?.f?.some(([k]) => /^eligib/i.test(k))) ? `<h2>Fits</h2>${i.on ? `${links(i.on)}` : ''}${(i.on && i.on.length >= i.fits.split(',').length) || (info?.f?.some(([k]) => /^eligib/i.test(k)) && i.on) ? '' : `<p>${esc(i.fits)}</p>`}` : ''}

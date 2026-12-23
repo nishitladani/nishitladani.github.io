@@ -115,7 +115,7 @@ const outItems = items.map((it, i) => {
   const r = rule(it); count[r.status] = (count[r.status] ?? 0) + 1;
   const sources = it.sources.map((s) => {
     const h = hits[i].find((x) => x.code === s.code), at = h?.head?.s ?? h?.row?.s ?? h?.cover?.s ?? h?.sec;
-    return { c: s.code, ...(s.pages.length && { p: s.pages }), ...(at?.id && { a: at.id }) };
+    return { c: s.code, ...(s.pages.length && { p: s.pages }), ...(at?.id && { a: at.id }), ...(at?.id && !h.head && { sec: at.title }) }; // sec: the item has no heading of its own, so the link opens at this one.
   });
   if (hits[i].length) {
     homebrew++;

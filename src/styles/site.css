@@ -26,8 +26,8 @@ main:focus, h1:focus { outline: none; }
 .skip:focus { left: 8px; top: 8px; }
 
 button, select, input { font: inherit; color: inherit; border-radius: 0; }
-button { min-height: 40px; padding: 0 16px; background: transparent; border: 1px solid var(--edge); cursor: pointer; }
-button:hover { background: var(--text); color: #000; border-color: var(--text); }
+button, .actions a { min-height: 40px; padding: 0 16px; background: transparent; border: 1px solid var(--edge); cursor: pointer; }
+button:hover, .actions a:hover { background: var(--text); color: #000; border-color: var(--text); }
 
 /* Header */
 .top { display: flex; align-items: center; gap: var(--gut); padding: 10px var(--gut) 12px; }

@@ -51,7 +51,7 @@ export function helpers(d, base) {
 <p class="price"><b>${price(i)}</b>${i.tier ? `<span>${esc(i.tier)}</span>` : ''}${upgrade ? '<span>in materials</span>' : ''}</p>
 <div class="ruling ${i.st}"><strong>${status(i)[0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.players) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>
 ${tagList(i, tags)}
-<div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button>${hb ? `<a href="${esc(sourceUrl(hb))}" target="_blank" rel="noopener">Open in Google Doc <i aria-hidden="true">↗</i></a>` : ''}</div>
+<div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button>${hb ? `<a href="${esc(sourceUrl(hb))}" target="_blank" rel="noopener">Open in ${esc(d.books[hb.c].t)} <i aria-hidden="true">↗</i></a>` : ''}</div>
 ${own}
 ${src ? `<h2>${own ? 'Also in' : 'Read the rules'}</h2><ul class="sources">${src}</ul>` : ''}
 ${i.fits && !(!i.on && info?.f?.some(([k]) => /^eligib/i.test(k))) ? `<h2>Fits</h2>${i.on ? `${links(i.on)}` : ''}${(i.on && i.on.length >= i.fits.split(',').length) || (info?.f?.some(([k]) => /^eligib/i.test(k)) && i.on) ? '' : `<p>${esc(i.fits)}</p>`}` : ''}

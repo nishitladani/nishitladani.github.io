@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { parseCost, docCost, norm } from './parse-index.mjs';
 import { makeSearch } from '../src/lib/search.js';
 import { totals, num } from '../src/lib/cart.js';
-import { helpers } from '../src/lib/view.js';
+import { helpers, esc } from '../src/lib/view.js';
 import { inPrice, prices } from '../src/lib/price.js';
 
 execFileSync(process.execPath, ['scripts/build-data.mjs']);
@@ -66,9 +66,9 @@ test('every homebrew page links straight to its entry in the doc', () => {
   for (const i of d.items) if (i.t) {
     const s = i.src.find((x) => x.c === info[i.id].c), doc = JSON.parse(fs.readFileSync(`data/homebrew/${s.c.slice(5)}.json`, 'utf8'));
     assert.ok(s.a && doc.some((x) => x.id === s.a), i.n);
-    assert.ok(v.detail(i, info[i.id], {}).includes(`<a href="${d.books[s.c].u}#heading=${s.a}" target="_blank" rel="noopener">Open in Google Doc`), i.n);
+    assert.ok(v.detail(i, info[i.id], {}).includes(`<a href="${d.books[s.c].u}#heading=${s.a}" target="_blank" rel="noopener">Open in ${esc(d.books[s.c].t)} <i`), i.n);
   }
-  assert.ok(!v.detail(get('Kevlar'), undefined, {}).includes('Open in Google Doc'));
+  assert.ok(!v.detail(get('Kevlar'), undefined, {}).includes('>Open in '));
   assert.equal(get('Minelayer').src.find((s) => s.a).sec, 'All Vehicles');
 });
 test('HQ improvements use the server rules prices', () => {

@@ -1,3 +1,4 @@
+import { icons } from './icons.js';
 // HTML shared by the live app and the static item pages, so both always show the same thing.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const status = (i) => (i.players ? ['Banned for players', 'Banned for players'] : STATUS[i.st]);
@@ -72,8 +73,8 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
   }
 
   const countIn = (path, hide) => d.items.filter((i) => !(hide && i.st === 'banned') && i.in.some((p) => p === path || p.startsWith(`${path}/`))).length;
-  // With banned items hidden, categories stay and only the fully banned ones drop out.
-  const home = (hide) => `<div class="home">${d.groups.map((g) => `<section><h2><a href="${catUrl(g.id)}" data-cat="${g.id}"><span>${esc(g.label)}</span><span class="num">${countIn(g.id, hide)}</span></a></h2><p>${g.subs.filter((s) => !hide || countIn(`${g.id}/${s.id}`, true)).map((s) => `<a href="${catUrl(`${g.id}/${s.id}`)}" data-cat="${g.id}/${s.id}">${esc(s.label)}</a>`).join(' ')}</p></section>`).join('')}</div>`;
+  // The front page: one tile per category. With banned items hidden, the counts drop but every category stays.
+  const home = (hide) => `<ul class="home">${d.groups.map((g) => `<li><a href="${catUrl(g.id)}" data-cat="${g.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[g.id]}"/></svg><span>${esc(g.label)}</span><span class="num">${countIn(g.id, hide)}</span></a></li>`).join('')}</ul>`;
 
   const summary = (i) => {
     const { s } = place.get(i.in[0]);

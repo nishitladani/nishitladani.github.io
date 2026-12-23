@@ -3,9 +3,9 @@
 :root { --d: Rajdhani, 'Saira Variable', sans-serif; --cut: 12px; }
 
 /* Rajdhani for names, headings, labels and numbers. Saira stays for anything you read in sentences. */
-.logo span, .home h2, .group, .item h1, .item h2, .price b, .name, .cost, .facts dd, .rail > ul > li > a, .ruling strong, .sources strong, .text h3, .text summary { font-family: var(--d); font-stretch: normal; }
+.logo span, .home, .group, .item h1, .item h2, .price b, .name, .cost, .facts dd, .rail > ul > li > a, .ruling strong, .sources strong, .text h3, .text summary { font-family: var(--d); font-stretch: normal; }
 .logo span { font-size: 26px; font-weight: 600; }
-.home h2 { font-size: 25px; font-weight: 700; } .home h2 .num { font-family: var(--d); font-size: 18px; font-weight: 600; }
+.home { font-size: 22px; font-weight: 700; line-height: 1.1; } .home .num { font-size: 17px; font-weight: 600; }
 .group { font-size: 22px; font-weight: 700; }
 .rail > ul > li > a { font-size: 18px; font-weight: 600; }
 .name { font-size: 19px; font-weight: 600; line-height: 1.25; } .cost { font-size: 19px; font-weight: 600; line-height: 1.25; }
@@ -16,7 +16,7 @@
 .ruling strong { font-size: 20px; font-weight: 700; line-height: 1.1; } .sources strong { font-size: 19px; line-height: 1.2; }
 
 /* One clipped corner on things you can act on or that hold a verdict */
-.ruling, .sources a, button, .actions a, .top form, .filters select, .field {
+.ruling, .home a, .sources a, button, .actions a, .top form, .filters select, .field {
   --e: var(--edge); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
   background-image: linear-gradient(135deg, transparent calc(50% - .5px), var(--e) calc(50% - .5px) calc(50% + 1px), transparent calc(50% + 1px));
   background-size: var(--cut) var(--cut); background-position: bottom right; background-origin: border-box; background-repeat: no-repeat; }
@@ -47,7 +47,7 @@
   .item h1 { animation: cut .26s steps(1) 1; } .logo:hover img { animation: cut .3s steps(1) 1; }
   @keyframes cut { 0% { clip-path: inset(0 0 62% 0); transform: translateX(-7px); text-shadow: 5px 0 #ff2bff; } 30% { clip-path: inset(38% 0 20% 0); transform: translateX(6px); text-shadow: -5px 0 #2b1dff; } 60% { clip-path: inset(0); transform: translateX(-2px); text-shadow: 2px 0 #ffe81a; } 100% { clip-path: none; transform: none; text-shadow: none; } }
 }
-@media (max-width: 760px) { .main .name { font-size: 20px; } .home h2 { font-size: 23px; } .item h1 { font-size: 34px; } }
+@media (max-width: 760px) { .main .name { font-size: 20px; } .item h1 { font-size: 34px; } }
 
 /* My list and compare */
 .mine { display: flex; gap: 6px 18px; margin-left: auto; }
@@ -149,9 +149,22 @@
   .rows .src { pointer-events: none; padding: 1px 0 0; } .src i { display: none; }
   .main .cat, .has-detail .main .cat { display: none; } .src .in { display: inline; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); } .src .in + .bk::before { content: '· '; color: var(--muted); }
   .src .bk { flex: 0 1 auto; }
-  .home h2 a { min-height: 54px; } .home h2 a:active { background: var(--raise); }
+  .home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 0; font-size: 18px; line-height: 1.05; }
+  .home a { flex-direction: row; align-items: center; gap: 10px; min-height: 54px; padding: 6px 10px; } .home a > span:not(.num) { margin: 0; min-width: 0; } .home svg { width: 28px; height: 28px; } .home .num { display: none; }
   .actions button, .actions a, .tag summary, .cart button, .cart .field, .sum .field { min-height: 44px; }
   .compare :is(th, td) { min-width: 127px; }
 }
 /* The smallest phones: keep the logo, Compare and My list on one row, which the pinned search box counts on. */
 @media (max-width: 359px) { .logo img { width: 84px; } .top .mine { gap: 10px; } .top .mine a { font-size: 16px; } #q { font-size: 16px; } }
+
+/* Front page tiles */
+.home a { --e: var(--line); }
+.home a:focus-visible { outline-offset: -3px; }
+.home a:active { background-color: var(--blue); }
+@media (hover: hover) { .home a:hover { background-color: var(--blue); border-color: var(--blue); --e: transparent; } .home a:hover .num { color: #fff; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home a:hover svg { animation: tile .24s steps(1) 1; }
+  @keyframes tile { 0% { clip-path: inset(0 0 55% 0); transform: translateX(-6px); } 35% { clip-path: inset(40% 0 15% 0); transform: translateX(5px); } 70% { clip-path: none; transform: translateX(-2px); } 100% { transform: none; } }
+}
+@media (min-width: 761px) and (max-width: 1099px) { .home { grid-template-columns: repeat(4, minmax(0, 1fr)); } .home a { min-height: 140px; } }
+@media (max-width: 359px) { .home { font-size: 16px; } .home a { gap: 8px; padding: 6px 8px; } .home svg { width: 24px; height: 24px; } }

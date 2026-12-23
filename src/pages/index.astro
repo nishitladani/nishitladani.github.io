@@ -30,7 +30,7 @@ const total = d.items.length.toLocaleString('en-US');
       <ul>{d.groups.map((g) => <li><a href={v.catUrl(g.id)} data-cat={g.id}><span>{g.label}</span></a></li>)}</ul>
     </nav>
     <main id="main" tabindex="-1">
-      <div id="status" class="status" role="status">{total} items. Search, set a budget, or pick a category.</div>
+      <div id="status" class="status" role="status">{total} items</div>
       <div id="chips"></div>
       <div id="results" set:html={v.home()} />
     </main>

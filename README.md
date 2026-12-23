@@ -58,8 +58,11 @@ npm test
 - `scripts/check-rules.mjs` notices when the server rules change.
 - `src/lib/view.js` draws an item. The app and the shareable item pages both use it.
 - `src/styles/site.css` is the layout. `src/styles/look.css` is the cyberpunk layer on top: Rajdhani, clipped corners, stripes, glitch.
+- `src/lib/icons.js` holds the front page icons. A new category needs one here.
 - `src/lib/search.js` is the search, including abbreviations such as "vhp".
 
 ## Notice
+
+The category icons are from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, under the Apache License 2.0.
 
 RUSH Index is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.

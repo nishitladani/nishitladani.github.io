@@ -123,7 +123,7 @@ function render() {
   document.title = listTitle = `${state.q || ((kind ?? sub ?? g)?.label ?? '')}${state.q || g ? ' · ' : ''}RUSH Index`;
 
   if (!state.q && !state.c && !state.max && !state.src && !state.sort) {
-    el.status.textContent = state.ok ? `${nf(d.items.filter((i) => i.st !== 'banned').length)} items, with banned ones hidden. Search, set a budget, or pick a category.` : `${nf(d.items.length)} items. Search, set a budget, or pick a category.`;
+    el.status.textContent = state.ok ? `${nf(d.items.filter((i) => i.st !== 'banned').length)} items, with banned ones hidden` : `${nf(d.items.length)} items`;
     el.shell.classList.add('at-home'); el.results.innerHTML = v.home(state.ok); shown = []; return;
   }
   el.shell.classList.remove('at-home');

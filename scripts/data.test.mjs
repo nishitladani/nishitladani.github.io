@@ -55,7 +55,12 @@ test('the price filter finds an exact price or anything up to it', () => {
 test('hiding banned items keeps the categories on the front page', () => {
   const v = helpers(d, '/'), all = v.home(), hidden = v.home(true);
   for (const g of d.groups) { assert.ok(hidden.includes(`data-cat="${g.id}"`), g.id); assert.ok(v.countIn(g.id, true) > 0 && v.countIn(g.id, true) <= v.countIn(g.id)); }
-  assert.ok(all.includes('armor/acpa-models') && !hidden.includes('armor/acpa-models'));
+  assert.notEqual(all, hidden);
+});
+test('every category has a tile with an icon on the front page', () => {
+  const home = helpers(d, '/').home();
+  assert.equal(home.match(/<path d="M[^"]+"/g).length, d.groups.length);
+  assert.ok(!home.includes('undefined'));
 });
 test('rules text is marked so it shows in italics, and doc disclaimers stay out', () => {
   assert.ok(Object.values(info).filter((x) => x.h.includes('<p class="rule">')).length > 550);

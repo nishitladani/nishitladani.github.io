@@ -74,17 +74,12 @@ button:active, .actions a:active { background: var(--text); color: #000; border-
 #main { padding-bottom: 48px; min-width: 0; }
 .status { padding: 18px 0 10px; color: var(--muted); }
 
-/* Home */
-.home { columns: 270px; column-gap: 40px; padding-top: 6px; }
-.home section { break-inside: avoid; padding-bottom: 26px; }
-.home h2 { font-size: 22px; font-weight: 600; font-stretch: 108%; line-height: 1.2; border-bottom: 1px solid var(--edge); }
-.home h2 a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; text-decoration: none; }
-.home h2 .num { font-size: 15px; font-weight: 400; font-stretch: 100%; color: var(--muted); }
-.home h2 a:hover { background: var(--blue); box-shadow: -8px 0 var(--blue), 8px 0 var(--blue); }
-.home h2 a:hover .num { color: #fff; }
-.home p { display: flex; flex-wrap: wrap; gap: 0 14px; padding-top: 8px; }
-.home p a { color: var(--muted); text-decoration: none; font-size: 15px; padding: 3px 0; }
-.home p a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+/* Home: a tile per category. There are 14, so 7 or 2 across leaves no gaps. */
+.home { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; max-width: 1560px; padding-top: 6px; }
+.home a { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 172px; padding: 18px 16px 14px; background: #0b0b0f; border: 1px solid var(--line); text-decoration: none; }
+.home svg { flex: none; width: 56px; height: 56px; fill: currentColor; }
+.home a > span:not(.num) { margin-top: auto; }
+.home .num { position: absolute; top: 14px; right: 14px; color: var(--muted); }
 
 /* Results */
 .group { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 10px 8px; margin: 0 -10px; font-size: 18px; font-weight: 600; background: var(--bg); border-bottom: 1px solid var(--edge); }
@@ -190,8 +185,6 @@ footer p { max-width: 90ch; padding-bottom: 6px; }
   .budget .field { flex: 1; min-width: 0; } .budget .field input { flex: 1; min-width: 0; width: 100%; }
   .budget { gap: 4px; min-width: 0; } .filters .budget select { width: 88px; flex: none; padding: 0 0 0 8px; } .budget .field { padding: 0 8px; }
   .budget input:not(:placeholder-shown) + b { display: none; } /* room for a six-figure price */
-  .home { columns: auto; } .home section { padding: 0; } .home p { display: none; }
-  .home h2 { font-size: 20px; border-color: var(--line); } .home h2 a { padding: 13px 0; }
   .rows li, .has-detail .rows li { display: block; padding: 10px; }
   .main, .has-detail .main { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 0; }
   .main .cat { grid-column: 1; grid-row: 2; white-space: normal; } .main .cat:empty { display: none; }

@@ -15,6 +15,11 @@ for (const a of corrections.added) {
   if (at < 0) throw new Error(`corrections.json adds ${a.name} to a section that doesn't exist: ${a.group}, ${a.sub}`);
   rows.splice(at + 1, 0, { line: 0, name: a.name, foundational: false, group: a.group, sub: a.sub, fits: null, eligible: null, cost: { min: null, text: null, tier: null, unit: null }, sources: [{ code: a.source, pages: [] }], added: true });
 }
+for (const a of corrections.alsoIn) {
+  const row = rows.find((r) => norm(r.name) === norm(a.name));
+  if (!row) throw new Error(`corrections.json lists ${a.name} in a second place, but the index has no such item`);
+  rows.push({ ...row, group: a.group, sub: a.sub });
+}
 
 // 1. The doc repeats some items in several sections. Fold exact repeats into one item that knows every place it belongs.
 const merged = new Map();

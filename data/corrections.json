@@ -53,6 +53,11 @@
     { "name": "Rocklin \"Juggernaut\" Momentum Transfer System", "source": "RUSH:CU", "group": "cyberware", "sub": "Borgware" },
     { "name": "FocusGold™ Cigarettes", "source": "RUSH:VM", "group": "drugs", "sub": "Street drugs" }
   ],
+  "_alsoIn": "Items shown in a second place as well as where the index lists them.",
+  "alsoIn": [
+    { "name": "Biotechnica Designer Pets", "group": "pets", "sub": "Other pets" },
+    { "name": "OK-9 Therapy Pets", "group": "pets", "sub": "Other pets" }
+  ],
   "_notItems": "Priced headings in the homebrew docs that aren't items of their own, so the missing item check skips them.",
   "notItems": ["Using this section", "Ziggurat Blueberry B4DG3 (Cyberaudio)", "Ziggurat Strawberry 3X3C (Cyberaudio)"],
   "_coveredBy": "Homebrew items with no entry of their own. Their rules are part of another entry in the same doc, so the site shows that entry's text.",

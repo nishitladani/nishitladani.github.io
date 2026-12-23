@@ -31,6 +31,7 @@ Once a day the site copies the index, the server rules and the homebrew docs fro
 | Homebrew text | That item's homebrew Google Doc. Keep each item under its own heading, with the rules in italics. |
 | A new homebrew doc | Share it so anyone with the link can view, and link to it from the index |
 | What's allowed | `data/rulings.json`. Update `asOf` too, then run `npm run check-rules -- --accept`. |
+| An item that belongs in two categories | Add it under `alsoIn` in `data/corrections.json` |
 | Typos in source codes, or homebrew items named differently in the index and their doc | `data/corrections.json` |
 
 Rulings are written by hand, because the server rules are prose. When the Approved Content part of those rules changes, the "rules" check in Actions fails and GitHub emails whoever last edited the schedule. The site still publishes.

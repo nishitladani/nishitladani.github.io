@@ -63,6 +63,9 @@ test('pets and drones are separate categories', () => {
   assert.ok(n('pets') >= 18 && n('drones') >= 13);
   assert.ok(!d.items.some((i) => i.in.some((p) => p.startsWith('drones/')) && i.in.some((p) => p.startsWith('pets/'))));
 });
+test('designer and therapy pets are listed under services and pets', () => {
+  for (const n of ['Biotechnica Designer Pets', 'OK-9 Therapy Pets']) assert.deepEqual(d.items.find((i) => i.n === n).in, ['services/entertainment-services', 'pets/other-pets']);
+});
 test('every category has a tile with an icon on the front page', () => {
   const home = helpers(d, '/').home();
   assert.equal(home.match(/<path d="[Mm][^"]+"/g).length, d.groups.length);

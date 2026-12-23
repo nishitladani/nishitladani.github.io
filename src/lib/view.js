@@ -64,10 +64,11 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
     const s = i.src[0], u = sourceUrl(s), more = i.src.length > 1 ? ` <small>+${i.src.length - 1}</small>` : '';
     const label = `<span class="bk">${esc(d.books[s.c].t)}</span>${s.p ? ` <span class="num">p. ${s.p[0]}</span>` : ''}${more}`;
     const flag = status(i)[1], own = kind(i, i.in[0]), cat = showPlace ? (own && !own.other ? own : place.get(i.in[0]).s).label : i.in[0].startsWith('upgrades/') || i.fits ? i.fits ?? '' : '';
+    const where = cat ? `<span class="in">${esc(cat)}</span>` : ''; // On phones the category shares the source's line.
     return `<li class="${i.st}"><a class="main" href="${itemUrl(i.id)}" data-item="${i.id}"${current ? ' aria-current="true"' : ''}><span class="name">${esc(i.n)}${flag ? ` <em>${flag}</em>` : ''}</span><span class="cat">${esc(cat)}</span><span class="cost num">${i.cost ? price(i) : '<small>No price</small>'}</span></a>${i.t && isHomebrew(s.c)
-      ? `<a class="src hb" href="${itemUrl(i.id)}" data-item="${i.id}" tabindex="-1">${label}</a>`
-      : u ? `<a class="src${isHomebrew(s.c) ? ' hb' : ''}" href="${esc(u)}" target="_blank" rel="noopener" title="Open the rules in ${esc(d.books[s.c].t)}">${label}<i aria-hidden="true">↗</i></a>`
-      : `<span class="src">${label}</span>`}</li>`;
+      ? `<a class="src hb" href="${itemUrl(i.id)}" data-item="${i.id}" tabindex="-1">${where}${label}</a>`
+      : u ? `<a class="src${isHomebrew(s.c) ? ' hb' : ''}" href="${esc(u)}" target="_blank" rel="noopener" title="Open the rules in ${esc(d.books[s.c].t)}">${where}${label}<i aria-hidden="true">↗</i></a>`
+      : `<span class="src">${where}${label}</span>`}</li>`;
   }
 
   const countIn = (path, hide) => d.items.filter((i) => !(hide && i.st === 'banned') && i.in.some((p) => p === path || p.startsWith(`${path}/`))).length;

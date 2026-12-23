@@ -9,7 +9,7 @@ import { syncSaved } from './saved.js';
 
 const $ = (id) => document.getElementById(id);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const el = { q: $('q'), cat: $('f-cat'), max: $('f-max'), exact: $('f-exact'), src: $('f-src'), sort: $('f-sort'), ok: $('f-ok'), clear: $('f-clear'), rail: $('rail'), status: $('status'), results: $('results'), shell: $('shell'), detail: $('detail'), body: $('detail-body') };
+const el = { q: $('q'), cat: $('f-cat'), max: $('f-max'), exact: $('f-exact'), src: $('f-src'), sort: $('f-sort'), ok: $('f-ok'), clear: $('f-clear'), more: $('f-more'), form: $('filters'), chips: $('chips'), rail: $('rail'), status: $('status'), results: $('results'), shell: $('shell'), detail: $('detail'), body: $('detail-body') };
 const nf = (n) => n.toLocaleString('en-US'), many = (n, w = 'item') => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
 const PAGE = 150;
 
@@ -51,6 +51,13 @@ function compute(s) {
 
 const kindLinks = (s, all) => [...(all ? [{ id: '', label: 'All' }] : []), ...s.kinds].map((k) => { const to = `${state.c}/${s.id}${k.id ? `/${k.id}` : ''}`; return `<a href="${v.catUrl(to)}" data-cat="${to}"${k.id === state.k ? ' aria-current="page"' : ''}>${esc(k.label)}</a>`; }).join('');
 
+// Below the wide layout there is no side menu, so the categories next to this one sit in swipeable rows.
+function renderChips(g, sub) {
+  const chip = (to, label, on) => `<a href="${v.catUrl(to)}" data-cat="${to}"${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  el.chips.innerHTML = !g || state.q ? '' : `<nav class="kinds" aria-label="${esc(g.label)}">${chip(g.id, 'All', !sub)}${g.subs.filter((s) => !state.ok || v.countIn(`${g.id}/${s.id}`, true)).map((s) => chip(`${g.id}/${s.id}`, s.label, s === sub)).join('')}</nav>${sub?.kinds ? `<nav class="kinds small" aria-label="${esc(sub.label)}">${kindLinks(sub, true)}</nav>` : ''}`;
+  for (const n of el.chips.children) { const on = n.querySelector('[aria-current]'); if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2; }
+}
+
 function renderList(r) {
   const p = path(state), grouped = state.c && !state.q && !state.sort;
   let html = '', left = limit;
@@ -73,8 +80,6 @@ function renderList(r) {
       html += `${p === id ? '' : `<h2 class="group"><span>${esc(s.label)}</span><span class="num">${its.length}</span></h2>`}<ul class="rows">${its.slice(0, left).map((i) => v.row(i, false, i.id === open)).join('')}</ul>`;
       left -= its.length; shown.push(...its);
     }
-    const cur = g?.subs.find((s) => s.id === state.s);
-    if (cur?.kinds) html = `<nav class="kinds" aria-label="${esc(cur.label)}">${kindLinks(cur, true)}</nav>${html}`;
   } else { shown = r.items; html = `<ul class="rows">${r.items.slice(0, limit).map((i) => v.row(i, true, i.id === open)).join('')}</ul>`; }
   if (shown.length > limit || (grouped && r.items.length > limit)) html += '<div id="more"></div>';
   if (r.unpriced && r.items.length) html += `<p class="aside">${many(r.unpriced)} without a fixed price ${r.unpriced === 1 ? "isn't" : "aren't"} shown.</p>`;
@@ -112,7 +117,9 @@ function render() {
     : `<option value="${x.id}">${esc(x.label)}</option>`)).join('');
   el.cat.value = path(state);
   el.clear.hidden = !(state.max || state.src || state.ok || state.sort);
-  renderRail(); limit = PAGE;
+  const set = [state.max, state.src, state.ok, state.sort].filter(Boolean).length;
+  el.more.innerHTML = `Filters${set ? ` <b>${set}</b>` : ''}`;
+  renderRail(); renderChips(g, sub); limit = PAGE;
   document.title = listTitle = `${state.q || ((kind ?? sub ?? g)?.label ?? '')}${state.q || g ? ' · ' : ''}RUSH Index`;
 
   if (!state.q && !state.c && !state.max && !state.src && !state.sort) {
@@ -127,6 +134,7 @@ function render() {
 }
 
 const wide = matchMedia('(min-width: 1100px)');
+const phone = matchMedia('(max-width: 760px)'); // the search box sticks 54px down the page, so typing doesn't move it
 function mark() { for (const a of el.results.querySelectorAll('a.main')) a.dataset.item === open ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
 function showItem(id) {
   const i = v.byId.get(id); if (!i) return;
@@ -177,10 +185,11 @@ document.addEventListener('click', (e) => {
   else if (e.target.closest('.logo')) { e.preventDefault(); el.q.value = ''; go({ q: '', c: '', s: '', k: '', max: 0, exact: false, src: '', ok: false, sort: '' }); scrollTo(0, 0); }
 });
 $('close').addEventListener('click', closeItem);
+el.more.addEventListener('click', () => el.more.setAttribute('aria-expanded', el.form.classList.toggle('open')));
 el.clear.addEventListener('click', () => go({ max: 0, exact: false, src: '', ok: false, sort: '' }));
 
 let t;
-el.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { go({ q: el.q.value.trim() }, !state.q && !!el.q.value.trim()); if (scrollY > 0) scrollTo(0, 0); }, 60); });
+el.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { go({ q: el.q.value.trim() }, !state.q && !!el.q.value.trim()); const top = phone.matches ? 54 : 0; if (scrollY > top) scrollTo(0, top); }, 60); });
 el.q.form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(t); go({ q: el.q.value.trim() }, false); if (!wide.matches) el.q.blur(); });
 el.max.addEventListener('input', () => {
   const n = +el.max.value.replace(/\D/g, ''); clearTimeout(t);

@@ -27,7 +27,8 @@ main:focus, h1:focus { outline: none; }
 
 button, select, input { font: inherit; color: inherit; border-radius: 0; }
 button, .actions a { min-height: 40px; padding: 0 16px; background: transparent; border: 1px solid var(--edge); cursor: pointer; }
-button:hover, .actions a:hover { background: var(--text); color: #000; border-color: var(--text); }
+@media (hover: hover) { button:hover, .actions a:hover { background: var(--text); color: #000; border-color: var(--text); } }
+button:active, .actions a:active { background: var(--text); color: #000; border-color: var(--text); }
 
 /* Header */
 .top { display: flex; align-items: center; gap: var(--gut); padding: 10px var(--gut) 12px; }
@@ -117,7 +118,8 @@ a.src:hover { color: var(--text); text-decoration: underline; text-underline-off
 
 /* Item */
 #detail { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: hidden auto; border-left: 1px solid var(--line); padding: 14px 0 32px var(--gut); }
-.close { float: right; margin-left: 12px; }
+.close { float: right; margin-left: 12px; } .bar { display: contents; } .bar .mine, .back-label { display: none; }
+.only-phone, .src .in { display: none; }
 .item .where { color: var(--muted); font-size: 15px; padding-top: 8px; }
 .item .where a { text-underline-offset: 3px; text-decoration-color: var(--edge); }
 .item h1 { font-size: 30px; font-weight: 700; font-stretch: 108%; line-height: 1.12; padding-top: 14px; clear: both; overflow-wrap: anywhere; text-wrap: balance; }
@@ -188,7 +190,6 @@ footer p { max-width: 90ch; padding-bottom: 6px; }
   .budget .field { flex: 1; min-width: 0; } .budget .field input { flex: 1; min-width: 0; width: 100%; }
   .budget { gap: 4px; min-width: 0; } .filters .budget select { width: 88px; flex: none; padding: 0 0 0 8px; } .budget .field { padding: 0 8px; }
   .budget input:not(:placeholder-shown) + b { display: none; } /* room for a six-figure price */
-  .check { min-height: 32px; } #f-clear { min-height: 32px; }
   .home { columns: auto; } .home section { padding: 0; } .home p { display: none; }
   .home h2 { font-size: 20px; border-color: var(--line); } .home h2 a { padding: 13px 0; }
   .rows li, .has-detail .rows li { display: block; padding: 10px; }

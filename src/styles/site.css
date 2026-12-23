@@ -148,6 +148,7 @@ a.src:hover { color: var(--text); text-decoration: underline; text-underline-off
 .facts .long dd { font-weight: 400; }
 .text > p, .text > ul, .text > ol { padding-top: 12px; max-width: 68ch; }
 .text .flavor { color: var(--muted); }
+.text .rule { font-style: italic; } /* The docs set rules in italics and flavour in plain text. */
 .text ul, .text ol { padding-left: 20px; list-style: disc; } .text ol { list-style: decimal; }
 .text li { padding: 2px 0; } .text .in { margin-left: 20px; padding-top: 0; }
 .text h3 { font-size: 18px; font-weight: 600; margin: 0; padding-top: 22px; }

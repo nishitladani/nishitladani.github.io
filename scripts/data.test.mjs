@@ -57,6 +57,10 @@ test('hiding banned items keeps the categories on the front page', () => {
   for (const g of d.groups) { assert.ok(hidden.includes(`data-cat="${g.id}"`), g.id); assert.ok(v.countIn(g.id, true) > 0 && v.countIn(g.id, true) <= v.countIn(g.id)); }
   assert.ok(all.includes('armor/acpa-models') && !hidden.includes('armor/acpa-models'));
 });
+test('rules text is marked so it shows in italics, and doc disclaimers stay out', () => {
+  assert.ok(Object.values(info).filter((x) => x.h.includes('<p class="rule">')).length > 550);
+  for (const [id, x] of Object.entries(info)) assert.ok(!x.h.includes('homebrew supplement for the'), id);
+});
 test('HQ improvements use the server rules prices', () => {
   const cost = (n) => d.items.find((i) => i.n === n && i.in.includes('home/hq-home-improvements'));
   for (const [n, eb, c] of [['Garage', 5000, '5,000eb, then 1,000eb to upgrade'], ['Evidence Wall', 1000, '1,000eb, then 5,000eb to upgrade'], ['Training Area', 5000, '5,000eb, then 1,000eb to upgrade'], ['Workstation', 5000, '5,000eb, then 5,000eb to upgrade']]) { assert.equal(cost(n).eb, eb, n); assert.equal(cost(n).cost, c, n); }

@@ -59,7 +59,7 @@ export function makeHomebrew(docs, { headings: renamed = {}, sections: named = {
     return { facts, html: out.join('') };
   }
   const paras = (h) => h.replace(/<em>((?:(?!<\/em>)[\s\S])*?<br>\s*<br>[\s\S]*?)<\/em>/g, (_, x) => x.split(/<br>\s*<br>/).map((y) => `<em>${y}</em>`).join('<br><br>'))
-    .split(/<br>\s*<br>/).map((x) => x.replace(/^(\s*<br>)+|(<br>\s*)+$/g, '').trim()).filter((x) => text(x)).map((x) => {
+    .split(/<br>\s*<br>/).map((x) => x.replace(/^(\s*<br>)+|(<br>\s*)+$/g, '').trim()).filter((x) => text(x) && !/^This document is a Cyberpunk RED homebrew supplement/.test(text(x))).map((x) => {
       const plain = text(x.replace(/<em>[\s\S]*?<\/em>/g, ''));
       return plain.length <= text(x).length * 0.1 ? `<p class="rule">${x.replace(/<\/?em>/g, '')}</p>` : `<p>${x}</p>`;
     });

@@ -16,7 +16,7 @@ export const sentence = (s) => {
 // Where each part of the doc lives on the site. Players look for "drones", not "GEAR > PERSONAL DRONES".
 export const GROUPS = [
   ['weapons', 'Weapons'], ['ammo', 'Ammo & attachments'], ['armor', 'Armor'], ['cyberware', 'Cyberware'],
-  ['bioware', 'Bioware'], ['gear', 'Gear'], ['drugs', 'Drugs & meds'], ['drones', 'Drones & pets'],
+  ['bioware', 'Bioware'], ['gear', 'Gear'], ['drugs', 'Drugs & Pharma'], ['drones', 'Drones'], ['pets', 'Pets'],
   ['fashion', 'Fashion'], ['vehicles', 'Vehicles'], ['netrunning', 'Netrunning'], ['upgrades', 'Tech upgrades'],
   ['home', 'Home & lifestyle'], ['services', 'Nightlife & services'],
 ];
@@ -26,7 +26,7 @@ const H2 = {
   'LIFESTYLE AND HOUSING': 'home', 'ENTERTAINMENT AND SERVICES': 'services',
 };
 const H3_GROUP = {
-  AMMUNITION: 'ammo', 'WEAPON ATTACHMENTS': 'ammo', 'PERSONAL DRONES': 'drones', CYBERPETS: 'drones',
+  AMMUNITION: 'ammo', 'WEAPON ATTACHMENTS': 'ammo', 'PERSONAL DRONES': 'drones', CYBERPETS: 'pets',
   'DRUGS, POISONS, & PHARMACEUTICALS': 'drugs',
 };
 const LABEL = {

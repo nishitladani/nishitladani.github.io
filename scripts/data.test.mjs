@@ -57,6 +57,12 @@ test('hiding banned items keeps the categories on the front page', () => {
   for (const g of d.groups) { assert.ok(hidden.includes(`data-cat="${g.id}"`), g.id); assert.ok(v.countIn(g.id, true) > 0 && v.countIn(g.id, true) <= v.countIn(g.id)); }
   assert.notEqual(all, hidden);
 });
+test('pets and drones are separate categories', () => {
+  const n = (id) => d.items.filter((i) => i.in.some((p) => p.startsWith(`${id}/`))).length;
+  assert.deepEqual([d.groups.find((g) => g.id === 'pets').label, d.groups.find((g) => g.id === 'drones').label], ['Pets', 'Drones']);
+  assert.ok(n('pets') >= 18 && n('drones') >= 13);
+  assert.ok(!d.items.some((i) => i.in.some((p) => p.startsWith('drones/')) && i.in.some((p) => p.startsWith('pets/'))));
+});
 test('every category has a tile with an icon on the front page', () => {
   const home = helpers(d, '/').home();
   assert.equal(home.match(/<path d="[Mm][^"]+"/g).length, d.groups.length);

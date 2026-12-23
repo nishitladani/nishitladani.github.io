@@ -149,8 +149,8 @@
   .rows .src { pointer-events: none; padding: 1px 0 0; } .src i { display: none; }
   .main .cat, .has-detail .main .cat { display: none; } .src .in { display: inline; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); } .src .in + .bk::before { content: '· '; color: var(--muted); }
   .src .bk { flex: 0 1 auto; }
-  .home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 0; font-size: 18px; line-height: 1.05; }
-  .home a { flex-direction: row; align-items: center; gap: 10px; min-height: 54px; padding: 6px 10px; } .home a > span:not(.num) { margin: 0; min-width: 0; } .home svg { width: 32px; height: 32px; } .home .num { display: none; }
+  .home { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 0; font-size: 17px; line-height: 1; }
+  .home a { gap: 4px; min-height: 72px; padding: 6px 9px; } .home a > span:not(.num) { margin: auto 0; min-width: 0; } .home svg { width: 30px; height: 30px; } .home .num { display: none; }
   .actions button, .actions a, .tag summary, .cart button, .cart .field, .sum .field { min-height: 44px; }
   .compare :is(th, td) { min-width: 127px; }
 }
@@ -166,5 +166,5 @@
   .home a:hover svg { animation: tile .24s steps(1) 1; }
   @keyframes tile { 0% { clip-path: inset(0 0 55% 0); transform: translateX(-6px); } 35% { clip-path: inset(40% 0 15% 0); transform: translateX(5px); } 70% { clip-path: none; transform: translateX(-2px); } 100% { transform: none; } }
 }
-@media (min-width: 761px) and (max-width: 1099px) { .home { grid-template-columns: repeat(4, minmax(0, 1fr)); } .home a { min-height: 140px; } }
-@media (max-width: 359px) { .home { font-size: 16px; } .home a { gap: 8px; padding: 6px 8px; } .home svg { width: 26px; height: 26px; } }
+@media (min-width: 761px) and (max-width: 1099px) { .home { font-size: 19px; } .home a { min-height: 140px; padding: 14px 12px 12px; } }
+@media (max-width: 359px) { .home { font-size: 15px; } .home a { padding: 6px 7px; } }

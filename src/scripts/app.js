@@ -27,6 +27,7 @@ let listTitle = 'RUSH Index', state = {}, open = null, pushed = false, lastFocus
 
 const read = () => {
   const p = new URLSearchParams(location.search);
+  if (p.get('s') === 'cyberpets') p.set('c', 'pets'); // links from when pets shared a category with drones
   return { q: p.get('q') ?? '', c: p.get('c') ?? '', s: p.get('s') ?? '', k: p.get('k') ?? '', max: +p.get('eb') || +p.get('max') || 0, exact: !!+p.get('eb'), src: p.get('src') ?? '', sort: p.get('sort') ?? '', ok: p.get('ok') === '1' };
 };
 const listUrl = (s = state) => {
@@ -54,7 +55,7 @@ const kindLinks = (s, all) => [...(all ? [{ id: '', label: 'All' }] : []), ...s.
 // Below the wide layout there is no side menu, so the categories next to this one sit in swipeable rows.
 function renderChips(g, sub) {
   const chip = (to, label, on) => `<a href="${v.catUrl(to)}" data-cat="${to}"${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  el.chips.innerHTML = !g || state.q ? '' : `<nav class="kinds" aria-label="${esc(g.label)}">${chip(g.id, 'All', !sub)}${g.subs.filter((s) => !state.ok || v.countIn(`${g.id}/${s.id}`, true)).map((s) => chip(`${g.id}/${s.id}`, s.label, s === sub)).join('')}</nav>${sub?.kinds ? `<nav class="kinds small" aria-label="${esc(sub.label)}">${kindLinks(sub, true)}</nav>` : ''}`;
+  el.chips.innerHTML = !g || state.q || g.subs.length < 2 ? '' : `<nav class="kinds" aria-label="${esc(g.label)}">${chip(g.id, 'All', !sub)}${g.subs.filter((s) => !state.ok || v.countIn(`${g.id}/${s.id}`, true)).map((s) => chip(`${g.id}/${s.id}`, s.label, s === sub)).join('')}</nav>${sub?.kinds ? `<nav class="kinds small" aria-label="${esc(sub.label)}">${kindLinks(sub, true)}</nav>` : ''}`;
   for (const n of el.chips.children) { const on = n.querySelector('[aria-current]'); if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2; }
 }
 

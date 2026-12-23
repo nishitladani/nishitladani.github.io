@@ -74,9 +74,9 @@ button:active, .actions a:active { background: var(--text); color: #000; border-
 #main { padding-bottom: 48px; min-width: 0; }
 .status { padding: 18px 0 10px; color: var(--muted); }
 
-/* Home: a tile per category. There are 14, so 7 or 2 across leaves no gaps. */
-.home { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; max-width: 1560px; padding-top: 6px; }
-.home a { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 172px; padding: 18px 16px 14px; background: #0b0b0f; border: 1px solid var(--line); text-decoration: none; }
+/* Home: a tile per category. There are 15, so 5 or 3 across leaves no gaps. */
+.home { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 1400px; padding-top: 6px; }
+.home a { position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 150px; padding: 18px 16px 14px; background: #0b0b0f; border: 1px solid var(--line); text-decoration: none; }
 .home svg { flex: none; width: 56px; height: 56px; fill: currentColor; }
 .home a > span:not(.num) { margin-top: auto; }
 .home .num { position: absolute; top: 14px; right: 14px; color: var(--muted); }

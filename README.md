@@ -66,7 +66,7 @@ npm test
 Category icons, recolored to match the site:
 
 - Weapons, Ammo, Bioware, Home and Nightlife: [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, Apache License 2.0.
-- Armor (Skoll), Cyberware, Gear, Drones and Netrunning (Delapouite), Fashion and Tech upgrades (Lorc): [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Armor (Skoll), Cyberware, Gear, Drones and Netrunning (Delapouite), Pets, Fashion and Tech upgrades (Lorc): [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Drugs and Vehicles: [Phosphor Icons](https://phosphoricons.com), MIT.
 
 RUSH Index is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.

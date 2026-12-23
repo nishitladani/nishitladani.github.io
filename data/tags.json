@@ -8,7 +8,7 @@
     { "id": "server-room", "label": "Maker projects", "doc": "rules", "sections": ["Approved Content"], "pick": "A Netrunner with an upgraded", "names": ["Server Room", "Holo-Deck", "Medbay", "Medlab"] },
     { "id": "medbay", "label": "Making poisons", "doc": "rules", "sections": ["Approved Content"], "pick": "Upgraded Medbays", "names": ["Medbay"] },
     { "id": "workstation", "label": "Senior team members", "doc": "rules", "sections": ["Approved Content"], "pick": "Instead of the Workstation", "names": ["Workstation"] },
-    { "id": "cyberpets", "label": "Cyberpets", "doc": "rules", "sections": ["Cyberpets"], "deep": true, "in": ["drones/cyberpets"] },
+    { "id": "cyberpets", "label": "Cyberpets", "doc": "rules", "sections": ["Cyberpets"], "deep": true, "in": ["pets/cyberpets"] },
     { "id": "improvements", "label": "Home improvements", "doc": "rules", "sections": ["Home & HQ Improvements"], "deep": true, "in": ["home/hq-home-improvements"] },
     { "id": "living", "label": "Paying for rent and lifestyle", "doc": "rules", "sections": ["Rent & Lifestyle", "Established Living Discount"], "in": ["home/lifestyle", "home/housing"] },
     { "id": "fbc", "label": "Full body conversions", "doc": "rules", "sections": ["Full Body Replacements"], "deep": true, "in": ["cyberware/fbc-bodies"] },

@@ -4,11 +4,12 @@ import infoUrl from '../data/info.json?url';
 import tagsUrl from '../data/tags.json?url';
 import { helpers, isHomebrew, esc } from '../lib/view.js';
 import { makeSearch } from '../lib/search.js';
+import { inPrice } from '../lib/price.js';
 import { syncSaved } from './saved.js';
 
 const $ = (id) => document.getElementById(id);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const el = { q: $('q'), cat: $('f-cat'), max: $('f-max'), src: $('f-src'), sort: $('f-sort'), ok: $('f-ok'), clear: $('f-clear'), rail: $('rail'), status: $('status'), results: $('results'), shell: $('shell'), detail: $('detail'), body: $('detail-body') };
+const el = { q: $('q'), cat: $('f-cat'), max: $('f-max'), exact: $('f-exact'), src: $('f-src'), sort: $('f-sort'), ok: $('f-ok'), clear: $('f-clear'), rail: $('rail'), status: $('status'), results: $('results'), shell: $('shell'), detail: $('detail'), body: $('detail-body') };
 const nf = (n) => n.toLocaleString('en-US'), many = (n, w = 'item') => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
 const PAGE = 150;
 
@@ -26,12 +27,12 @@ let listTitle = 'RUSH Index', state = {}, open = null, pushed = false, lastFocus
 
 const read = () => {
   const p = new URLSearchParams(location.search);
-  return { q: p.get('q') ?? '', c: p.get('c') ?? '', s: p.get('s') ?? '', k: p.get('k') ?? '', max: +p.get('max') || 0, src: p.get('src') ?? '', sort: p.get('sort') ?? '', ok: p.get('ok') === '1' };
+  return { q: p.get('q') ?? '', c: p.get('c') ?? '', s: p.get('s') ?? '', k: p.get('k') ?? '', max: +p.get('eb') || +p.get('max') || 0, exact: !!+p.get('eb'), src: p.get('src') ?? '', sort: p.get('sort') ?? '', ok: p.get('ok') === '1' };
 };
 const listUrl = (s = state) => {
   const p = new URLSearchParams();
   for (const k of ['q', 'c', 's', 'k', 'src', 'sort']) if (s[k]) p.set(k, s[k]);
-  if (s.max) p.set('max', s.max); if (s.ok) p.set('ok', '1');
+  if (s.max) p.set(s.exact ? 'eb' : 'max', s.max); if (s.ok) p.set('ok', '1');
   const t = p.toString(); return base + (t ? `?${t}` : '');
 };
 
@@ -42,7 +43,7 @@ const inBook = (i, b) => !b || (b === 'hb' ? i.src.some((s) => isHomebrew(s.c)) 
 function compute(s) {
   const found = search(s.q), scoped = found.items.filter((i) => inCat(i, path(s)) && (!s.k || i.k?.[path(s)] === s.k));
   const pre = scoped.filter((i) => inBook(i, s.src) && !(s.ok && i.st === 'banned'));
-  const items = s.max ? pre.filter((i) => i.eb !== null && i.eb <= s.max) : [...pre];
+  const items = pre.filter((i) => inPrice(i, s.max, s.exact));
   const by = { low: (a, b) => (a.eb ?? Infinity) - (b.eb ?? Infinity), high: (a, b) => (b.eb ?? -1) - (a.eb ?? -1), az: (a, b) => a.n.localeCompare(b.n) }[s.sort];
   if (by) items.sort(by);
   return { items, fuzzy: found.fuzzy, scoped: scoped.length, everywhere: found.items.length, unpriced: s.max ? pre.filter((i) => i.eb === null).length : 0 };
@@ -105,7 +106,7 @@ function render() {
   if (g && !g.subs.some((s) => s.id === state.s)) state.s = '';
   const sub = g?.subs.find((s) => s.id === state.s), kind = sub?.kinds?.find((k) => k.id === state.k); if (!kind) state.k = '';
   if (document.activeElement !== el.q) el.q.value = state.q;
-  el.max.value = state.max ? nf(state.max) : ''; el.src.value = state.src; el.sort.value = state.sort; el.ok.checked = state.ok;
+  el.max.value = state.max ? nf(state.max) : ''; el.exact.value = state.exact ? '1' : ''; el.src.value = state.src; el.sort.value = state.sort; el.ok.checked = state.ok;
   el.cat.innerHTML = '<option value="">All categories</option>' + d.groups.map((x) => (x.id === state.c
     ? `<optgroup label="${esc(x.label)}"><option value="${x.id}">All ${esc(x.label.charAt(0).toLowerCase() + x.label.slice(1))}</option>${x.subs.map((s) => `<option value="${x.id}/${s.id}">${esc(s.label)}</option>`).join('')}</optgroup>`
     : `<option value="${x.id}">${esc(x.label)}</option>`)).join('');
@@ -121,7 +122,7 @@ function render() {
   el.shell.classList.remove('at-home');
   const r = compute(state);
   const place = g ? ` in ${(kind ?? sub ?? g).label}` : '';
-  el.status.textContent = r.fuzzy && r.items.length ? `No exact match for “${state.q}”. Closest names:` : `${many(r.items.length)}${place}${state.max ? ` for ${nf(state.max)}eb or less` : ''}`;
+  el.status.textContent = r.fuzzy && r.items.length ? `No exact match for “${state.q}”. Closest names:` : `${many(r.items.length)}${place}${state.max ? (state.exact ? ` at exactly ${nf(state.max)}eb` : ` for ${nf(state.max)}eb or less`) : ''}`;
   r.items.length ? renderList(r) : empty(r);
 }
 
@@ -170,13 +171,13 @@ document.addEventListener('click', (e) => {
   const item = e.target.closest('[data-item]'), cat = e.target.closest('[data-cat]'), act = e.target.closest('[data-act]')?.dataset.act;
   if (item) { e.preventDefault(); openItem(item.dataset.item); }
   else if (cat) { e.preventDefault(); const [c, s = '', k = ''] = cat.dataset.cat.split('/'); el.q.value = ''; go({ c, s, k, q: '' }); scrollTo(0, 0); }
-  else if (act === 'filters') go({ max: 0, src: '', ok: false, sort: '' });
+  else if (act === 'filters') go({ max: 0, exact: false, src: '', ok: false, sort: '' });
   else if (act === 'cat') go({ c: '', s: '', k: '' });
-  else if (act === 'all') { el.q.value = ''; go({ q: '', c: '', s: '', k: '', max: 0, src: '', ok: false, sort: '' }); }
-  else if (e.target.closest('.logo')) { e.preventDefault(); el.q.value = ''; go({ q: '', c: '', s: '', k: '', max: 0, src: '', ok: false, sort: '' }); scrollTo(0, 0); }
+  else if (act === 'all') { el.q.value = ''; go({ q: '', c: '', s: '', k: '', max: 0, exact: false, src: '', ok: false, sort: '' }); }
+  else if (e.target.closest('.logo')) { e.preventDefault(); el.q.value = ''; go({ q: '', c: '', s: '', k: '', max: 0, exact: false, src: '', ok: false, sort: '' }); scrollTo(0, 0); }
 });
 $('close').addEventListener('click', closeItem);
-el.clear.addEventListener('click', () => go({ max: 0, src: '', ok: false, sort: '' }));
+el.clear.addEventListener('click', () => go({ max: 0, exact: false, src: '', ok: false, sort: '' }));
 
 let t;
 el.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { go({ q: el.q.value.trim() }, !state.q && !!el.q.value.trim()); if (scrollY > 0) scrollTo(0, 0); }, 60); });
@@ -185,6 +186,7 @@ el.max.addEventListener('input', () => {
   const n = +el.max.value.replace(/\D/g, ''); clearTimeout(t);
   t = setTimeout(() => go({ max: n }, false), 250);
 });
+el.exact.addEventListener('change', () => { clearTimeout(t); go({ exact: !!el.exact.value, max: +el.max.value.replace(/\D/g, '') }); if (!state.max) el.max.focus(); });
 el.src.addEventListener('change', () => go({ src: el.src.value }));
 el.sort.addEventListener('change', () => go({ sort: el.sort.value }));
 el.ok.addEventListener('change', () => go({ ok: el.ok.checked }));

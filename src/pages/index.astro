@@ -11,7 +11,9 @@ const total = d.items.length.toLocaleString('en-US');
   <form class="filters" id="filters" aria-label="Filters">
     <label class="only-narrow"><span class="vh">Category</span>
       <select id="f-cat"><option value="">All categories</option>{d.groups.map((g) => <option value={g.id}>{g.label}</option>)}</select></label>
-    <label class="budget"><span>Spend<span class="wide-only"> up to</span></span><span class="field"><input id="f-max" inputmode="numeric" autocomplete="off" placeholder="any"><b>eb</b></span></label>
+    <div class="budget" role="group" aria-label="Price"><span class="wide-only" aria-hidden="true">Price</span>
+      <select id="f-exact" aria-label="Price is"><option value="">Up to</option><option value="1">Exactly</option></select>
+      <label class="field"><span class="vh">Price in eddies</span><input id="f-max" inputmode="numeric" autocomplete="off" placeholder="any"><b>eb</b></label></div>
     <label><span class="vh">Book</span>
       <select id="f-src"><option value="">Any book</option><option value="hb">RUSH homebrew</option><option value="off">Official books & DLC</option>
         <optgroup label="RUSH homebrew">{books.filter(([c]) => isHomebrew(c)).map(([c, b]) => <option value={c}>{b.t}</option>)}</optgroup>

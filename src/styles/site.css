@@ -182,10 +182,11 @@ footer p { max-width: 90ch; padding-bottom: 6px; }
   .logo img { width: 116px; } .logo span { font-size: 18px; padding-bottom: 3px; }
   .top form { flex: 1 0 100%; } .top kbd { display: none; }
   #q { font-size: 18px; height: 48px; padding-right: 14px; }
-  .filters { display: grid; grid-template-columns: 1fr 1fr; padding: 10px var(--gut); gap: 8px; }
+  .filters { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); padding: 10px var(--gut); gap: 8px; }
   .filters select { width: 100%; max-width: none; }
   .budget .field { flex: 1; min-width: 0; } .budget .field input { flex: 1; min-width: 0; width: 100%; }
-  .budget > span:first-child { font-size: 15px; }
+  .budget { gap: 4px; min-width: 0; } .filters .budget select { width: 88px; flex: none; padding: 0 0 0 8px; } .budget .field { padding: 0 8px; }
+  .budget input:not(:placeholder-shown) + b { display: none; } /* room for a six-figure price */
   .check { min-height: 32px; } #f-clear { min-height: 32px; }
   .home { columns: auto; } .home section { padding: 0; } .home p { display: none; }
   .home h2 { font-size: 20px; border-color: var(--line); } .home h2 a { padding: 13px 0; }

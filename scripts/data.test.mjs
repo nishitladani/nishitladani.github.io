@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { parseCost, docCost, norm } from './parse-index.mjs';
 import { makeSearch } from '../src/lib/search.js';
 import { totals, num } from '../src/lib/cart.js';
+import { inPrice, prices } from '../src/lib/price.js';
 
 execFileSync(process.execPath, ['scripts/build-data.mjs']);
 const d = JSON.parse(fs.readFileSync('src/data/index.json', 'utf8'));
@@ -41,6 +42,14 @@ test('long categories are split, and every item has a group', () => {
 test('ACPAs are banned for players only, and Metalgear armor with the same name is not', () => {
   for (const i of d.items) if (i.in.some((c) => c.startsWith('armor/acpa'))) { assert.equal(i.st, 'banned', i.n); assert.ok(i.players, i.n); assert.match(i.note, /GMs are free to use them/); }
   assert.equal(d.items.find((i) => i.n === 'Metalgear®' && i.in.includes('armor/armor')).st, 'ok');
+});
+test('the price filter finds an exact price or anything up to it', () => {
+  const at = (n, exact) => d.items.filter((i) => inPrice(i, n, exact));
+  for (const n of [100, 1000, 5000]) { assert.ok(at(n, true).length > 50); for (const i of at(n, true)) assert.ok(prices(i).includes(n), i.n); assert.ok(at(n, true).length < at(n, false).length); }
+  assert.equal(at(0, true).length, d.items.length);
+  assert.deepEqual([500, 50, 5000, 100].map((n) => inPrice({ eb: 50, cost: '50eb or 500eb' }, n, true)), [true, true, false, false]);
+  assert.deepEqual([1000, 5000].map((n) => inPrice({ eb: 1000, cost: '1,000eb, then 5,000eb to upgrade' }, n, true)), [true, false]);
+  assert.ok(!inPrice({ eb: null, cost: null }, 1000, true));
 });
 test('HQ improvements use the server rules prices', () => {
   const cost = (n) => d.items.find((i) => i.n === n && i.in.includes('home/hq-home-improvements'));

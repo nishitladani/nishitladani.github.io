@@ -11,6 +11,8 @@
     "DL:12Veh": "ok", "DL:AAA": "ok", "DL:WG": "ok",
     "DL:YNBF": "ok",
     "DL:Home": "ok",
+    "T:Hope": { "status": "unlisted", "note": "This comes from a published adventure. The server rules ban nonstandard items from adventures unless they say otherwise, so check with staff before buying it." },
+    "T:Street": { "status": "unlisted", "note": "This comes from a published adventure. The server rules ban nonstandard items from adventures unless they say otherwise, so check with staff before buying it." },
     "DL:Punk": { "status": "banned", "note": "The Dreaded Punknaught is banned." },
     "CEMK": { "status": "banned", "note": "The Edgerunners Mission Kit and its DLC are banned." },
     "DL:MK2": { "status": "banned", "note": "The Edgerunners Mission Kit and its DLC are banned." },

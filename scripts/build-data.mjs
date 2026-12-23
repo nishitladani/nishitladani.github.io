@@ -8,6 +8,14 @@ const read = (f) => JSON.parse(fs.readFileSync(`data/${f}.json`, 'utf8'));
 const corrections = read('corrections'), rulings = read('rulings');
 const { books, rows, problems } = parseIndex(fs.readFileSync('data/INDEX.md', 'utf8'), corrections.sourceCodes);
 
+// Homebrew items the index forgot. Each goes at the end of its section.
+for (const a of corrections.added) {
+  if (rows.some((r) => norm(r.name) === norm(a.name))) continue;
+  const at = rows.findLastIndex((r) => r.group === a.group && r.sub === a.sub);
+  if (at < 0) throw new Error(`corrections.json adds ${a.name} to a section that doesn't exist: ${a.group}, ${a.sub}`);
+  rows.splice(at + 1, 0, { line: 0, name: a.name, foundational: false, group: a.group, sub: a.sub, fits: null, eligible: null, cost: { min: null, text: null, tier: null, unit: null }, sources: [{ code: a.source, pages: [] }], added: true });
+}
+
 // 1. The doc repeats some items in several sections. Fold exact repeats into one item that knows every place it belongs.
 const merged = new Map();
 for (const r of rows) {
@@ -39,7 +47,7 @@ function rule(it) {
   const all = codes.map((c) => [c, ruleOf(c)]).filter(([, r]) => r);
   // Interface RED reprints DLC. The rules say a reprint follows its DLC's ruling, so Interface RED only decides when nothing else does.
   const own = all.filter(([c]) => !/^IR\d/.test(c)), pool = own.length ? own : all;
-  for (const s of ['ok', 'banned']) { const h = pool.find(([, r]) => r.status === s); if (h) return h[1]; }
+  for (const s of ['ok', 'banned', 'unlisted']) { const h = pool.find(([, r]) => r.status === s); if (h) return h[1]; }
   return { status: 'unlisted', note: rulings.unlisted };
 }
 
@@ -47,6 +55,12 @@ function rule(it) {
 const hits = items.map((it) => it.sources.filter((s) => s.code.startsWith('RUSH:')).map((s) => ({ code: s.code, head: hb.find(s.code, it.name), row: hb.findRow(s.code, it.name), sec: hb.sectionFor(s.code, it), cover: hb.covered(s.code, corrections.coveredBy[it.name]) })));
 const claimed = new Set(hits.flat().filter((h) => h.head).map((h) => `${h.code} ${h.head.i}`));
 const isOther = (code, i) => claimed.has(`${code} ${i}`);
+
+// Priced entries in the homebrew docs that no item on the site matches.
+const known = new Set([...items.map((it) => it.name), ...Object.values(corrections.headings), ...corrections.notItems, ...corrections.removed].map(norm)), unlistedHb = [];
+for (const [code, ss] of Object.entries(hbDocs)) if (code !== 'rules') ss.forEach((s, i) => {
+  if (!known.has(norm(s.title)) && !isOther(code, i) && s.blocks.some((b) => typeof b === 'string' && /<strong>\s*(Material )?(Cost|Price)\b/i.test(b))) unlistedHb.push(`${s.title} (${books[code].title})`);
+});
 
 // 4. Stable, readable addresses.
 const used = new Set();
@@ -126,7 +140,7 @@ const outItems = items.map((it, i) => {
       if (cost) {
         const upgrade = x.html.match(/<strong>Upgrade Cost:?\s*<\/strong>:?([^<]*)/i)?.[1];
         const next = docCost(raw, upgrade, it.cost);
-        if (next.text !== it.cost.text || next.unit !== it.cost.unit) priceDiff.push(`${it.name}: index says ${it.cost.text}, ${books[h.code].title} says ${raw}${upgrade ? `, upgrade ${upgrade.trim()}` : ''}`);
+        if (!it.added && (next.text !== it.cost.text || next.unit !== it.cost.unit)) priceDiff.push(`${it.name}: index says ${it.cost.text}, ${books[h.code].title} says ${raw}${upgrade ? `, upgrade ${upgrade.trim()}` : ''}`);
         const said = raw.match(/\(([^)]*)\)/)?.[1];
         if (next.text === it.cost.text && next.tier && said && docCost(raw, null, { text: '' }).tier !== next.tier && docCost(raw, null, { text: '' }).tier) labels.push(`${it.name}: ${books[h.code].title} says ${raw}, usually ${next.tier}`);
         it.cost = next;
@@ -160,9 +174,10 @@ const STANDARD = { 5: 'Dirt Cheap', 10: 'Cheap', 20: 'Everyday', 50: 'Costly', 1
 const tiers = rows.filter((r) => r.cost.tier && STANDARD[r.cost.min] && STANDARD[r.cost.min] !== r.cost.tier).map((r) => `line ${r.line}: ${r.name}: ${r.cost.text} is marked ${r.cost.tier}, usually ${STANDARD[r.cost.min]}`);
 const section = (t, l) => `${t} (${l.length})\n${l.map((x) => `  ${x}`).join('\n')}\n`;
 const report = [`${rows.length} rows, ${items.length} items after folding repeats`, `Rulings: ${JSON.stringify(count)}`, `Homebrew items with their full text: ${Object.keys(info).length} of ${homebrew}`, '',
-  section('Server rules prices that found no item', priceTrouble), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
+  section('Server rules prices that found no item', priceTrouble), section('Homebrew entries missing from the index (add them there, or in data/corrections.json)', unlistedHb), section('Added by the site because the index is missing them', corrections.added.map((a) => `${a.name} (${a.source})`)), section('Tags or groups that need a fix (data/tags.json, data/kinds.json)', tagTrouble), section('Not in a group yet, shown under Other (data/kinds.json)', unsorted), section('Problems in the index', problems), section('Price and price category disagree', tiers), section('Index prices to update (the site already uses the homebrew doc\'s price)', priceDiff), section('Homebrew price labels that don\'t match the amount', labels), section('Homebrew items not found in their doc', noText), section('Hidden: removed from their doc but still in the index', hidden)].join('\n');
 fs.writeFileSync('src/data/report.txt', report);
 console.log(report.split('\n').slice(0, 3).join('\n') + `\n${problems.length} problems, ${tiers.length + priceDiff.length} price mismatches (src/data/report.txt)`);
 for (const t of priceTrouble) console.log(`::warning::${t}`);
 for (const t of tagTrouble) console.log(`::warning::${t}`);
+for (const t of unlistedHb) console.log(`::warning::In a homebrew doc but not in the index: ${t}`);
 if (problems.length > 25) { console.error('Too many problems to publish safely. See src/data/report.txt'); process.exit(1); }

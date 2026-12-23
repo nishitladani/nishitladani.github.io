@@ -47,6 +47,14 @@
     "SeaTech Sea Serpent",
     "SeaTech War Serpent"
   ],
+  "_added": "Homebrew items that have an entry in their doc but are missing from the index. The site adds them in the place given. Delete one here once the index lists it.",
+  "added": [
+    { "name": "Grapple Gun Underbarrel (Handguns)", "source": "RUSH:CK", "group": "ammo", "sub": "Weapon attachments" },
+    { "name": "Rocklin \"Juggernaut\" Momentum Transfer System", "source": "RUSH:CU", "group": "cyberware", "sub": "Borgware" },
+    { "name": "FocusGold™ Cigarettes", "source": "RUSH:VM", "group": "drugs", "sub": "Street drugs" }
+  ],
+  "_notItems": "Priced headings in the homebrew docs that aren't items of their own, so the missing item check skips them.",
+  "notItems": ["Using this section", "Ziggurat Blueberry B4DG3 (Cyberaudio)", "Ziggurat Strawberry 3X3C (Cyberaudio)"],
   "_coveredBy": "Homebrew items with no entry of their own. Their rules are part of another entry in the same doc, so the site shows that entry's text.",
   "coveredBy": {
     "Neurochemical Memory Compound": "Neurochemical Memory Receptors",

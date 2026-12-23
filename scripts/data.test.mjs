@@ -71,6 +71,14 @@ test('every homebrew page links straight to its entry in the doc', () => {
   assert.ok(!v.detail(get('Kevlar'), undefined, {}).includes('>Open in '));
   assert.equal(get('Minelayer').src.find((s) => s.a).sec, 'All Vehicles');
 });
+test('homebrew entries the index forgot are still on the site', () => {
+  for (const [n, cost] of [['Grapple Gun Underbarrel (Handguns)', '500eb'], ['Rocklin "Juggernaut" Momentum Transfer System', '1,000eb'], ['FocusGold™ Cigarettes', '60eb']]) { const i = get(n); assert.equal(i.cost, cost); assert.equal(i.st, 'ok'); assert.ok(info[i.id].h.length > 100); }
+  assert.match(fs.readFileSync('src/data/report.txt', 'utf8'), /Homebrew entries missing from the index[^\n]*\(0\)/);
+});
+test('items from published adventures say what the server rules say', () => {
+  assert.equal(get('Militech Growler').st, 'unlisted'); assert.match(get('Militech Growler').note, /published adventure/);
+  assert.equal(get('Breacher').st, 'ok'); assert.match(get('Sawtooth').note, /don't mention this source/);
+});
 test('HQ improvements use the server rules prices', () => {
   const cost = (n) => d.items.find((i) => i.n === n && i.in.includes('home/hq-home-improvements'));
   for (const [n, eb, c] of [['Garage', 5000, '5,000eb, then 1,000eb to upgrade'], ['Evidence Wall', 1000, '1,000eb, then 5,000eb to upgrade'], ['Training Area', 5000, '5,000eb, then 1,000eb to upgrade'], ['Workstation', 5000, '5,000eb, then 5,000eb to upgrade']]) { assert.equal(cost(n).eb, eb, n); assert.equal(cost(n).cost, c, n); }

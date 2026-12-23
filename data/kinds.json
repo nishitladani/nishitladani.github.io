@@ -54,7 +54,7 @@
   ],
   "ammo/weapon-attachments": [
     { "label": "Scopes and sights", "names": ["Infrared Nightvision Scope", "Laser Sight", "Reflex Sight", "Smart Scope", "Smartgun Link", "Sniping Scope", "Tactical Flashlight"] },
-    { "label": "Underbarrel", "names": ["Flamethrower Underbarrel", "Flamethrower White Phosphorous Canister", "Grapple Gun Underbarrel", "Grenade Launcher Underbarrel", "Micromissile Underbarrel", "Microwaver Underbarrel", "RPG-0-FK Underbarrel Rocket Launcher", "Shotgun Underbarrel", "Shotgun Underbarrel (Handguns)", "Underbarrel Camera", "Underbarrel Range Table Modification"] },
+    { "label": "Underbarrel", "names": ["Flamethrower Underbarrel", "Flamethrower White Phosphorous Canister", "Grapple Gun Underbarrel", "Grapple Gun Underbarrel (Handguns)", "Grenade Launcher Underbarrel", "Micromissile Underbarrel", "Microwaver Underbarrel", "RPG-0-FK Underbarrel Rocket Launcher", "Shotgun Underbarrel", "Shotgun Underbarrel (Handguns)", "Underbarrel Camera", "Underbarrel Range Table Modification"] },
     { "label": "Bayonets", "names": ["Airhypo Bayonet", "Bayonet", "Heavy Bayonet", "Stun Bayonet"] },
     { "label": "Magazines", "names": ["Concealable Extended Magazine", "Drum Magazine", "Extended Magazine"] },
     { "label": "Grips, frames and slings", "names": ["Akimbo Grip", "Cam-O-Skin Coating", "Cling Pad Grip", "Collapsing Frame", "Compatibility Rail", "Easy Assembly Kit", "Myomar Sling", "SMG Foregrip"] },

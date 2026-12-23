@@ -59,6 +59,7 @@ npm test
 - `scripts/check-rules.mjs` notices when the server rules change.
 - `src/lib/view.js` draws an item. The app and the shareable item pages both use it.
 - `src/styles/site.css` is the layout. `src/styles/look.css` is the cyberpunk layer on top: Rajdhani, clipped corners, stripes, glitch.
+- `src/lib/discord.js` builds the preview Discord shows for an item link. Discord allows 3,000 bytes, so a few long entries are cut at the end of a sentence. Test a page with the [Embed Debugger](https://discord.com/developers/embeds).
 - `src/lib/icons.js` holds the front page icons. A new category needs one here.
 - `src/lib/search.js` is the search, including abbreviations such as "vhp".
 

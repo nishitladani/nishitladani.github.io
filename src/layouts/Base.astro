@@ -25,6 +25,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <meta name="theme-color" content={color}>
   <link rel="canonical" href={url}>
   <link rel="icon" href={`${base}icon.svg`} type="image/svg+xml">
+  <slot name="head" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to results</a>

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { parseCost, docCost, norm } from './parse-index.mjs';
 import { makeSearch } from '../src/lib/search.js';
 import { totals, num } from '../src/lib/cart.js';
+import { discordCard, toJson, toBlocks, MAX_BYTES } from '../src/lib/discord.js';
 import { helpers, esc } from '../src/lib/view.js';
 import { inPrice, prices } from '../src/lib/price.js';
 
@@ -204,4 +205,19 @@ test('My list adds up, and keeps edited prices', () => {
   assert.equal(totals(lines, byId, 0).left, null);
   assert.equal(totals([{ id: d.items.find((i) => i.eb === null).id, q: 1 }], byId, 0).unpriced, 1);
   assert.equal(num('1,500eb'), 1500); assert.equal(num(''), null);
+});
+test('every item link has a Discord preview that Discord will accept, with the rules in italics', () => {
+  const v = helpers(d, '/'), tags = JSON.parse(fs.readFileSync('src/data/tags.json', 'utf8'));
+  const card = (item) => discordCard({ item, info: info[item.id], tags, d, v, color: '#2b1dff', url: `https://rush-index.github.io/item/${item.id}/` });
+  let cut = 0;
+  for (const i of d.items) {
+    const c = card(i), json = toJson(c.card), { type, components: all } = c.card.component;
+    assert.ok(Buffer.byteLength(json) <= MAX_BYTES, `${i.n} is too long`); assert.ok(!json.includes('</'), i.n);
+    assert.equal(type, 17); cut += c.cut;
+    for (const x of all) if (x.type === 10) assert.ok(x.content.trim(), i.n); else if (x.type === 1) for (const b of x.components) assert.ok(b.label.length <= 80 && /^https:/.test(b.url) && b.url.length <= 2048, i.n);
+  }
+  assert.ok(cut < 30, `${cut} previews are cut short`);
+  const cloth = toJson(card(d.items.find((i) => i.id === 'equilibrium-cloth')).card);
+  assert.ok(cloth.includes('*A top and pants of Kevlar') && cloth.includes('worn at a time.*') && cloth.includes('**SP:** 7'));
+  assert.equal(toBlocks('<p class="rule">Roll <strong>1d6*</strong>.</p><ol><li>One</li><li>Two</li></ol>').map((b) => (b.it ? `*${b.s}*` : b.s)).join('|'), '*Roll **1d6\\***.*|1. One|2. Two');
 });

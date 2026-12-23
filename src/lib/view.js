@@ -2,8 +2,8 @@
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const status = (i) => (i.players ? ['Banned for players', 'Banned for players'] : STATUS[i.st]);
 const STATUS = {
-  ok: ['Allowed on RUSH', ''],
-  banned: ['Banned on RUSH', 'Banned'], unlisted: ['Not covered by the rules', 'Ask staff'],
+  ok: ['', ''], // Allowed is assumed, so only the exceptions say anything.
+  banned: ['Banned on RUSH', 'Banned'], unlisted: ['Ask staff first', 'Ask staff'],
 };
 export const isHomebrew = (c) => c.startsWith('RUSH:');
 
@@ -49,7 +49,7 @@ export function helpers(d, base) {
     return `<p class="where">${where}</p>
 <h1 tabindex="-1">${esc(i.n)}</h1>
 <p class="price"><b>${price(i)}</b>${i.tier ? `<span>${esc(i.tier)}</span>` : ''}${upgrade ? '<span>in materials</span>' : ''}</p>
-<div class="ruling ${i.st}"><strong>${status(i)[0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.players) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>
+${i.st === 'ok' ? '' : `<div class="ruling ${i.st}"><strong>${status(i)[0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.players) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>`}
 ${tagList(i, tags)}
 <div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button>${hb ? `<a href="${esc(sourceUrl(hb))}" target="_blank" rel="noopener">Open in ${esc(d.books[hb.c].t)} <i aria-hidden="true">↗</i></a>` : ''}</div>
 ${own}

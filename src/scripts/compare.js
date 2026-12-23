@@ -19,7 +19,7 @@ function render() {
   const row = (label, cell, cls = () => '') => `<tr><th scope="row">${esc(label)}</th>${its.map((i, n) => `<td class="${cls(i)}">${cell(i, n) || NONE}</td>`).join('')}</tr>`;
   const official = its.filter((i) => !info[i.id]);
   $('table').innerHTML = `<table class="compare"><thead><tr><th><span class="vh">Detail</span></th>${its.map((i) => `<th scope="col"><a href="${v.itemUrl(i.id)}">${esc(i.n)}</a><button type="button" data-drop="${i.id}" aria-label="Remove ${esc(i.n)}">Remove</button></th>`).join('')}</tr></thead><tbody>
-${row('Price', (i) => esc([i.cost, i.per].filter(Boolean).join(' ')))}${row('On RUSH', (i) => status(i)[0].replace(' on RUSH', ''), (i) => i.st)}
+${row('Price', (i) => esc([i.cost, i.per].filter(Boolean).join(' ')))}${its.every((i) => i.st === 'ok') ? '' : row('On RUSH', (i) => status(i)[0].replace(' on RUSH', '') || 'Allowed', (i) => i.st)}
 ${keys.map((k) => row(k, (_, n) => facts[n].get(k))).join('')}${row('Category', (i) => esc(v.place.get(i.in[0]).s.label))}
 ${row('Rules', (i) => (info[i.id] ? rules(info[i.id]) : i.src.map((s) => { const u = v.sourceUrl(s), t = `${esc(d.books[s.c].t)}${s.p ? `, p. ${s.p.join(', ')}` : ''}`; return `<p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t}</p>`; }).join('')), () => 'prose')}</tbody></table>`;
   $('note').hidden = !official.length;

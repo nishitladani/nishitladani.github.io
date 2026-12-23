@@ -79,6 +79,10 @@ test('items from published adventures say what the server rules say', () => {
   assert.equal(get('Militech Growler').st, 'unlisted'); assert.match(get('Militech Growler').note, /published adventure/);
   assert.equal(get('Breacher').st, 'ok'); assert.match(get('Sawtooth').note, /don't mention this source/);
 });
+test('only items with a restriction show a status box', () => {
+  const v = helpers(d, '/');
+  for (const i of d.items) { const h = v.detail(i, info[i.id], {}); assert.equal(h.includes('class="ruling'), i.st !== 'ok', i.n); assert.ok(!/Allowed on RUSH/.test(h + v.summary(i)), i.n); }
+});
 test('HQ improvements use the server rules prices', () => {
   const cost = (n) => d.items.find((i) => i.n === n && i.in.includes('home/hq-home-improvements'));
   for (const [n, eb, c] of [['Garage', 5000, '5,000eb, then 1,000eb to upgrade'], ['Evidence Wall', 1000, '1,000eb, then 5,000eb to upgrade'], ['Training Area', 5000, '5,000eb, then 1,000eb to upgrade'], ['Workstation', 5000, '5,000eb, then 5,000eb to upgrade']]) { assert.equal(cost(n).eb, eb, n); assert.equal(cost(n).cost, c, n); }

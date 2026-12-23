@@ -59,7 +59,7 @@ test('hiding banned items keeps the categories on the front page', () => {
 });
 test('every category has a tile with an icon on the front page', () => {
   const home = helpers(d, '/').home();
-  assert.equal(home.match(/<path d="M[^"]+"/g).length, d.groups.length);
+  assert.equal(home.match(/<path d="[Mm][^"]+"/g).length, d.groups.length);
   assert.ok(!home.includes('undefined'));
 });
 test('rules text is marked so it shows in italics, and doc disclaimers stay out', () => {

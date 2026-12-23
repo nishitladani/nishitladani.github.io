@@ -74,7 +74,7 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
 
   const countIn = (path, hide) => d.items.filter((i) => !(hide && i.st === 'banned') && i.in.some((p) => p === path || p.startsWith(`${path}/`))).length;
   // The front page: one tile per category. With banned items hidden, the counts drop but every category stays.
-  const home = (hide) => `<ul class="home">${d.groups.map((g) => `<li><a href="${catUrl(g.id)}" data-cat="${g.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[g.id]}"/></svg><span>${esc(g.label)}</span><span class="num">${countIn(g.id, hide)}</span></a></li>`).join('')}</ul>`;
+  const home = (hide) => `<ul class="home">${d.groups.map((g) => `<li><a href="${catUrl(g.id)}" data-cat="${g.id}"><svg viewBox="0 0 ${icons[g.id][0]} ${icons[g.id][0]}" aria-hidden="true"><path d="${icons[g.id][1]}"/></svg><span>${esc(g.label)}</span><span class="num">${countIn(g.id, hide)}</span></a></li>`).join('')}</ul>`;
 
   const summary = (i) => {
     const { s } = place.get(i.in[0]);

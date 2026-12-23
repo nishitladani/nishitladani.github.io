@@ -69,8 +69,9 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
       : `<span class="src">${label}</span>`}</li>`;
   }
 
-  const countIn = (path) => d.items.filter((i) => i.in.some((p) => p === path || p.startsWith(`${path}/`))).length;
-  const home = () => `<div class="home">${d.groups.map((g) => `<section><h2><a href="${catUrl(g.id)}" data-cat="${g.id}"><span>${esc(g.label)}</span><span class="num">${countIn(g.id)}</span></a></h2><p>${g.subs.map((s) => `<a href="${catUrl(`${g.id}/${s.id}`)}" data-cat="${g.id}/${s.id}">${esc(s.label)}</a>`).join(' ')}</p></section>`).join('')}</div>`;
+  const countIn = (path, hide) => d.items.filter((i) => !(hide && i.st === 'banned') && i.in.some((p) => p === path || p.startsWith(`${path}/`))).length;
+  // With banned items hidden, categories stay and only the fully banned ones drop out.
+  const home = (hide) => `<div class="home">${d.groups.map((g) => `<section><h2><a href="${catUrl(g.id)}" data-cat="${g.id}"><span>${esc(g.label)}</span><span class="num">${countIn(g.id, hide)}</span></a></h2><p>${g.subs.filter((s) => !hide || countIn(`${g.id}/${s.id}`, true)).map((s) => `<a href="${catUrl(`${g.id}/${s.id}`)}" data-cat="${g.id}/${s.id}">${esc(s.label)}</a>`).join(' ')}</p></section>`).join('')}</div>`;
 
   const summary = (i) => {
     const { s } = place.get(i.in[0]);

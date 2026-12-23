@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { parseCost, docCost, norm } from './parse-index.mjs';
 import { makeSearch } from '../src/lib/search.js';
 import { totals, num } from '../src/lib/cart.js';
+import { helpers } from '../src/lib/view.js';
 import { inPrice, prices } from '../src/lib/price.js';
 
 execFileSync(process.execPath, ['scripts/build-data.mjs']);
@@ -50,6 +51,11 @@ test('the price filter finds an exact price or anything up to it', () => {
   assert.deepEqual([500, 50, 5000, 100].map((n) => inPrice({ eb: 50, cost: '50eb or 500eb' }, n, true)), [true, true, false, false]);
   assert.deepEqual([1000, 5000].map((n) => inPrice({ eb: 1000, cost: '1,000eb, then 5,000eb to upgrade' }, n, true)), [true, false]);
   assert.ok(!inPrice({ eb: null, cost: null }, 1000, true));
+});
+test('hiding banned items keeps the categories on the front page', () => {
+  const v = helpers(d, '/'), all = v.home(), hidden = v.home(true);
+  for (const g of d.groups) { assert.ok(hidden.includes(`data-cat="${g.id}"`), g.id); assert.ok(v.countIn(g.id, true) > 0 && v.countIn(g.id, true) <= v.countIn(g.id)); }
+  assert.ok(all.includes('armor/acpa-models') && !hidden.includes('armor/acpa-models'));
 });
 test('HQ improvements use the server rules prices', () => {
   const cost = (n) => d.items.find((i) => i.n === n && i.in.includes('home/hq-home-improvements'));

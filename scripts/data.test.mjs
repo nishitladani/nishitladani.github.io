@@ -38,8 +38,8 @@ test('long categories are split, and every item has a group', () => {
   for (const [n, k] of [['Helicopter', 'helicopters'], ['Bell AH-101 Gunship', 'helicopters'], ['SovOil Mi-60', 'av-4-aerodynes'], ['Dayton M405 AdZep', 'aerozeps'], ['Militech Wasp', 'gyrocopters']]) assert.equal(at(n, 'vehicles/air-vehicles'), k, n);
   assert.ok(!d.groups.some((g) => g.subs.some((s) => /vehicle-types/.test(s.id))));
 });
-test('ACPAs are banned, but Metalgear armor with the same name is not', () => {
-  for (const i of d.items) if (i.in.some((c) => c.startsWith('armor/acpa'))) assert.equal(i.st, 'banned', i.n);
+test('ACPAs are banned for players only, and Metalgear armor with the same name is not', () => {
+  for (const i of d.items) if (i.in.some((c) => c.startsWith('armor/acpa'))) { assert.equal(i.st, 'banned', i.n); assert.ok(i.players, i.n); assert.match(i.note, /GMs are free to use them/); }
   assert.equal(d.items.find((i) => i.n === 'Metalgear®' && i.in.includes('armor/armor')).st, 'ok');
 });
 test('HQ improvements use the server rules prices', () => {

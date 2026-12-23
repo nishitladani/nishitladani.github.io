@@ -143,7 +143,7 @@ const outItems = items.map((it, i) => {
   const g = r.status === 'banned' ? [] : tagsFor(it, info[it.slug]);
   const k = Object.fromEntries(it.places.map(([a, b]) => subId(a, b)).filter((c) => kinds[c]).map((c) => [c, kindOf(it, info[it.slug], c)]));
   return { id: it.slug, n: it.name, ...(g.length && { g }), ...(Object.keys(k).length && { k }), in: it.places.map(([g, s]) => subId(g, s)), eb: it.cost.min, cost: it.cost.text, ...(it.cost.tier && { tier: it.cost.tier }), ...(it.cost.unit && { per: it.cost.unit }),
-    src: sources, ...(info[it.slug] && { t: 1 }), st: r.status, ...(r.note && { note: r.note }), ...(r.staff && { staff: 1 }), ...(it.foundational && { base: 1 }),
+    src: sources, ...(info[it.slug] && { t: 1 }), st: r.status, ...(r.note && { note: r.note }), ...(r.playersOnly && { players: 1 }), ...(it.foundational && { base: 1 }),
     ...((it.eligible || it.fits.length) && { fits: it.eligible ?? it.fits.join('; ') }), ...(targets[i].length && { on: targets[i].map((x) => items[x].slug) }), ...(mods[i].length && { mods: mods[i].map((x) => items[x].slug) }) };
 });
 const usedBooks = new Set(outItems.flatMap((i) => i.src.map((s) => s.c)));

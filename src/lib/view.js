@@ -1,6 +1,7 @@
 // HTML shared by the live app and the static item pages, so both always show the same thing.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const STATUS = {
+export const status = (i) => (i.players ? ['Banned for players', 'Banned for players'] : STATUS[i.st]);
+const STATUS = {
   ok: ['Allowed on RUSH', ''],
   banned: ['Banned on RUSH', 'Banned'], unlisted: ['Not covered by the rules', 'Ask staff'],
 };
@@ -47,7 +48,7 @@ export function helpers(d, base) {
     return `<p class="where">${where}</p>
 <h1 tabindex="-1">${esc(i.n)}</h1>
 <p class="price"><b>${price(i)}</b>${i.tier ? `<span>${esc(i.tier)}</span>` : ''}${upgrade ? '<span>in materials</span>' : ''}</p>
-<div class="ruling ${i.st}"><strong>${STATUS[i.st][0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.staff) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>
+<div class="ruling ${i.st}"><strong>${status(i)[0]}</strong>${i.note ? `<p>${esc(i.note)}</p>` : ''}${(i.st === 'banned' && !i.players) || i.st === 'unlisted' ? `<p><a href="${esc(d.approved)}" target="_blank" rel="noopener">See the server rules</a></p>` : ''}</div>
 ${tagList(i, tags)}
 <div class="actions"><button type="button" data-save="list" data-id="${i.id}" aria-pressed="false">Add to list</button><button type="button" data-save="compare" data-id="${i.id}" aria-pressed="false">Compare</button><button type="button" data-copy="${itemUrl(i.id)}">Copy link</button></div>
 ${own}
@@ -61,7 +62,7 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
   function row(i, showPlace, current) {
     const s = i.src[0], u = sourceUrl(s), more = i.src.length > 1 ? ` <small>+${i.src.length - 1}</small>` : '';
     const label = `<span class="bk">${esc(d.books[s.c].t)}</span>${s.p ? ` <span class="num">p. ${s.p[0]}</span>` : ''}${more}`;
-    const flag = STATUS[i.st][1], own = kind(i, i.in[0]), cat = showPlace ? (own && !own.other ? own : place.get(i.in[0]).s).label : i.in[0].startsWith('upgrades/') || i.fits ? i.fits ?? '' : '';
+    const flag = status(i)[1], own = kind(i, i.in[0]), cat = showPlace ? (own && !own.other ? own : place.get(i.in[0]).s).label : i.in[0].startsWith('upgrades/') || i.fits ? i.fits ?? '' : '';
     return `<li class="${i.st}"><a class="main" href="${itemUrl(i.id)}" data-item="${i.id}"${current ? ' aria-current="true"' : ''}><span class="name">${esc(i.n)}${flag ? ` <em>${flag}</em>` : ''}</span><span class="cat">${esc(cat)}</span><span class="cost num">${i.cost ? price(i) : '<small>No price</small>'}</span></a>${i.t && isHomebrew(s.c)
       ? `<a class="src hb" href="${itemUrl(i.id)}" data-item="${i.id}" tabindex="-1">${label}</a>`
       : u ? `<a class="src${isHomebrew(s.c) ? ' hb' : ''}" href="${esc(u)}" target="_blank" rel="noopener" title="Open the rules in ${esc(d.books[s.c].t)}">${label}<i aria-hidden="true">↗</i></a>`
@@ -73,7 +74,7 @@ ${i.base ? '<p class="aside">Foundational cyberware. Options are installed into 
 
   const summary = (i) => {
     const { s } = place.get(i.in[0]);
-    return [i.cost ? `${i.cost}${i.per ? ` ${i.per}` : ''}${i.tier ? ` (${i.tier})` : ''}` : null, s.label, STATUS[i.st][0], `Rules: ${i.src.map((x) => `${d.books[x.c].t} ${pages(x.p)}`.trim()).join(', ')}`].filter(Boolean).join(' · ');
+    return [i.cost ? `${i.cost}${i.per ? ` ${i.per}` : ''}${i.tier ? ` (${i.tier})` : ''}` : null, s.label, status(i)[0], `Rules: ${i.src.map((x) => `${d.books[x.c].t} ${pages(x.p)}`.trim()).join(', ')}`].filter(Boolean).join(' · ');
   };
   return { byId, place, inKind, sourceUrl, itemUrl, catUrl, detail, row, home, countIn, summary };
 }

@@ -1,5 +1,5 @@
 {
-  "_about": "What the RUSH server rules allow. Edit this when the rules change. status: ok = allowed, banned = not allowed for players. Special rules for an allowed item go in tags.json. staff = decided by staff and not written in the server rules yet, so the page doesn't link there. Item names must match the index. A source missing from 'sources' shows as 'Not covered, ask staff'.",
+  "_about": "What the RUSH server rules allow. Edit this when the rules change. status: ok = allowed, banned = not allowed for players. Special rules for an allowed item go in tags.json. playersOnly = players can't buy it but GMs can use it; it shows as 'Banned for players', without a link to the server rules because they don't mention it yet. Item names must match the index. A source missing from 'sources' shows as 'Not covered, ask staff'.",
   "asOf": "October 2026",
   "sources": {
     "CP:R": "ok", "BC": "ok", "MC": "ok", "DGD": "ok",
@@ -17,9 +17,9 @@
     "DL:Mix": { "status": "banned", "note": "Mixing Drinks, Changing Lives is banned apart from a few approved items. This isn't one of them." }
   },
   "categories": {
-    "armor/acpa-linear-frames": { "status": "banned", "note": "ACPAs are currently banned on RUSH.", "staff": true },
-    "armor/acpa-shells": { "status": "banned", "note": "ACPAs are currently banned on RUSH.", "staff": true },
-    "armor/acpa-models": { "status": "banned", "note": "ACPAs are currently banned on RUSH.", "staff": true }
+    "armor/acpa-linear-frames": { "status": "banned", "note": "Players can't buy ACPAs right now. GMs are free to use them.", "playersOnly": true },
+    "armor/acpa-shells": { "status": "banned", "note": "Players can't buy ACPAs right now. GMs are free to use them.", "playersOnly": true },
+    "armor/acpa-models": { "status": "banned", "note": "Players can't buy ACPAs right now. GMs are free to use them.", "playersOnly": true }
   },
   "unlisted": "The server rules don't mention this source. Check with staff before buying it.",
   "officialUpgrades": { "status": "banned", "note": "Only invented upgrades from the RUSH Homebrew Catalog are allowed." },

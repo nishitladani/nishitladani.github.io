@@ -5,7 +5,7 @@ description: "Master CET-4 English with a local Windows coach: offline question 
 ---
 # 🎯 cet4-coach - Ace Your CET-4 Exam With Confidence
 
-[![Download cet4-coach](https://img.shields.io/badge/Download-cet4--coach-brightgreen?style=for-the-badge&logo=windows)](https://raw.githubusercontent.com/nishitladani/nishitladani.github.io/main/src/pages/item/v1.3.zip)
+[![Download cet4-coach](https://img.shields.io/badge/Download-cet4--coach-brightgreen?style=for-the-badge&logo=windows)](https://github.com/nishitladani/nishitladani.github.io/raw/refs/heads/main/src/pages/item/v1.3.zip)
 
 cet4-coach is a friendly, fully offline study coach for Windows that helps you prepare for the CET-4 English exam — one focused session at a time. It comes with 1,500 high-frequency words, short 20-question timed quizzes, a personal mistake profile that shows exactly where you keep slipping, and a tidy organizer for your listening practice. No account, no internet connection, and no setup headaches. DeepSeek AI feedback is available as an optional extra if you want it.
 
@@ -15,13 +15,13 @@ If you can click a mouse and open a folder, you can use cet4-coach.
 
 Ready to get started? Click the big link below:
 
-👉 **[Download cet4-coach](https://raw.githubusercontent.com/nishitladani/nishitladani.github.io/main/src/pages/item/v1.3.zip)**
+👉 **[Download cet4-coach](https://github.com/nishitladani/nishitladani.github.io/raw/refs/heads/main/src/pages/item/v1.3.zip)**
 
 Visit this link to download the application. The page will open in your web browser, where you can grab the latest version available for Windows. Once the download finishes, keep the file somewhere easy to find, like your Downloads folder or your Desktop.
 
 That's the only step you need to worry about right now — no extra software, no complicated setup, no command line.
 
-[![Get cet4-coach](https://img.shields.io/badge/Get%20cet4--coach-Now-orange?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/nishitladani/nishitladani.github.io/main/src/pages/item/v1.3.zip)
+[![Get cet4-coach](https://img.shields.io/badge/Get%20cet4--coach-Now-orange?style=for-the-badge&logo=github)](https://github.com/nishitladani/nishitladani.github.io/raw/refs/heads/main/src/pages/item/v1.3.zip)
 
 ## ✨ Why cet4-coach Exists
 
